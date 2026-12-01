@@ -206,13 +206,14 @@ PB11 TIM2_CH4 TIM2 PWM(10) GPIO(59) BIDIR  # M10
 # ----------------------------------------------------------------------------
 # PE10 = AVID-SW: analog camera select = S pin of mux U6 (TI SN74LVC1G3157). Schematic:
 # pin1 = VID-IN-1 (net VDIN1: CN9 p5, CN10 p21, PAD26), pin3 = VID-IN-2 (net VDIN2: CN9 p6,
-# CN10 p22). TI truth table: S=L -> pin1, S=H -> pin3, so LOW = camera 1 (VDIN1), HIGH =
-# camera 2 (VDIN2). (CN10 p18/p19 are UART7 TX/RX on RC4/RC5, not video.) R21 10K pull-up
-# makes camera 2 the power-on hardware default, hence the early LOW here for camera 1.
-# Exposed as RELAY1 (GPIO 81): relay OFF = camera 1, ON = camera 2. Toggle via
-# RCx_OPTION 28 (Relay On/Off), DO_SET_RELAY or the GCS. RELAY1_DEFAULT 0 keeps camera 1
-# at boot.
-PE10 CAM_SELECT OUTPUT LOW GPIO(81)
+# CN10 p22). (CN10 p18/p19 are UART7 TX/RX on RC4/RC5, not video.) Bench-verified on RC4
+# hardware: HIGH = camera 1 (VDIN1), LOW = camera 2 (VDIN2), the opposite of what the
+# schematic pin numbering suggests and the same as RC3. The R21 10K pull-up makes camera 1
+# the power-on hardware default.
+# Exposed as RELAY1 (GPIO 81) with RELAY1_INVERTED 1 (defaults.parm): relay OFF = pin HIGH =
+# camera 1, ON = camera 2. Toggle via RCx_OPTION 28 (Relay On/Off), DO_SET_RELAY or the
+# GCS. RELAY1_DEFAULT 0 keeps camera 1 at boot.
+PE10 CAM_SELECT OUTPUT HIGH GPIO(81)
 define RELAY1_PIN_DEFAULT 81
 define RELAY1_DEFAULT 0
 # PE12 "TX6/GND-SW" is a dangling net on RC4/RC5 (the RC3 TX6/GND mux was removed and

@@ -29,3 +29,6 @@ CAN_D1_PROTOCOL 1
 # INS_HG_PART is left at its default (0=Auto, +/-128g high-g): the parts that
 # share one WHO_AM_I cannot be told apart at runtime and the fitted part may
 # change between batches. Set it per board only to use the full high-g range.
+
+# camera select (PE10): pin HIGH = camera 1, so relay OFF must drive HIGH
+RELAY1_INVERTED 1
